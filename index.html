@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello 🙂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#004d98,#a50044);
+  color:white;
+  text-align:center;
+}
+
+.page{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:30px 15px;
+}
+
+.page.active{display:flex;}
+
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  border-radius:22px;
+  padding:30px;
+  max-width:900px;
+  width:100%;
+  box-shadow:0 0 35px rgba(255,215,0,.45);
+}
+
+h1{font-size:2rem;}
+p{font-size:1.1rem;}
+
+button{
+  margin-top:25px;
+  padding:14px 36px;
+  border:none;
+  border-radius:30px;
+  background:#ffd700;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.08);}
+
+/* PAGE 2 PHOTO */
+#photo img{
+  margin-top:25px;
+  width:100%;
+  max-width:320px;
+  border-radius:20px;
+  filter:blur(15px);
+  transition:1.8s;
+}
+#photo img.show{filter:blur(0);}
+
+/* VIDEOS */
+.video-box{
+  margin:45px 0;
+}
+video{
+  width:100%;
+  max-width:650px;
+  border-radius:18px;
+}
+.caption{margin-top:10px;font-size:1.1rem;}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+<audio id="heart" src="heartbeat.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="card">
+    <h1>Hello 🙂</h1>
+    <p>How are you?<br>Are you okay?</p>
+    <button onclick="next(2)">Tap here 💙</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="card">
+    <h1>Whenever I talk to you,<br>I feel like this 🤍</h1>
+    <button onclick="showPhoto()">Click here</button>
+    <div id="photo">
+      <img id="img" src="photo.jpg">
+    </div>
+    <button onclick="next(3)" style="display:none;" id="to3">Continue →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="card">
+    <h1>Just a few things I admire ✨</h1>
+
+    <div class="video-box">
+      <video src="video1.mp4" controls></video>
+      <div class="caption">You are as beautiful as this freekick</div>
+    </div>
+
+    <div class="video-box">
+      <video src="video2.mp4" controls></video>
+      <div class="caption">You are as smart as Neymar</div>
+    </div>
+
+    <div class="video-box">
+      <video src="video3.mp4" controls></video>
+      <div class="caption">You are as passionate as Ronaldo</div>
+    </div>
+
+    <div class="video-box">
+      <video src="video4.mp4" controls></video>
+      <div class="caption">You are as good as Kroos at passing</div>
+    </div>
+
+    <div class="video-box">
+      <video src="video5.mp4" controls></video>
+      <div class="caption">You are as adorable as Pedri’s passes</div>
+    </div>
+
+    <button onclick="next(4)">One last thing →</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="card">
+    <h1>That’s all 🌙</h1>
+    <p>
+      Just wanted you to know this was made with good intentions.  
+      <br><br>
+      Take care of yourself 🤍
+    </p>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+
+  if(n===2){
+    const m=document.getElementById("bgm");
+    m.volume=0; m.play();
+    let v=0;
+    const fade=setInterval(()=>{
+      if(v<0.5){v+=0.02;m.volume=v;}
+      else clearInterval(fade);
+    },100);
+  }
+}
+
+function showPhoto(){
+  document.getElementById("heart").play();
+  document.getElementById("img").classList.add("show");
+  document.getElementById("to3").style.display="inline-block";
+}
+</script>
+
+</body>
+</html>
